@@ -4,7 +4,7 @@
 class Align < Formula
   desc "AOT-compiled, data-oriented programming language"
   homepage "https://github.com/sanohiro/align"
-  version "0.13.0"
+  version "0.14.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on "llvm@22"
@@ -19,13 +19,13 @@ class Align < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sanohiro/align/releases/download/v0.13.0/alignc-macos-aarch64.tar.gz"
-      sha256 "4634b084dc947faccfdaa0c9c8057f6ddf742ebad9a0eb61d0182f53b1f70e56"
+      url "https://github.com/sanohiro/align/releases/download/v0.14.0/alignc-macos-aarch64.tar.gz"
+      sha256 "18a7fe855be750852dac50baa66520f33bd777ebb632534bce211e4107b08842"
     end
   end
 
   def install
-    libexec.install "alignc", "align-repl", "libalign_runtime.a", "share"
+    libexec.install "alignc", "align-repl", "libalign_runtime.a", "libblake3.a", "share"
 
     # OpenSSL is keg-only, and alignc links capability libraries through the system C linker.
     # The wrapper makes the Homebrew prefixes visible without baking a machine-specific path into
